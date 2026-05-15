@@ -1,0 +1,64 @@
+# Smithfile — project configuration for smith autonomous loops
+# Place this file at the root of your repository.
+# Fields defined here override server-side project config unless explicitly overridden.
+
+version: 1
+
+# Runtime container configuration
+runtime:
+  image: ""                    # Container image for loop runtime
+  pull_policy: IfNotPresent    # IfNotPresent | Always | Never
+  skills_image: ""             # Container image for skills/tools
+  skills_pull_policy: IfNotPresent
+
+# LLM provider preference (references a server-side provider profile ID)
+provider:
+  profile: codex-default
+
+# Maximum loop iterations before termination
+max_iterations: 30
+
+# Environment variables injected into the runtime container
+# SMITH_ prefix is reserved and will be rejected
+env: {}
+  # NODE_ENV: test
+  # CI: "true"
+
+# Lifecycle hook scripts (run in bash -lc at specific execution points)
+lifecycle: {}
+  # startup: "npm ci"
+  # post_environment: "mise install"
+  # pre_workflow: "npm run lint:check"
+  # post_workflow: "npm run test:coverage"
+  # pre_finalize: "npm run build"
+  # on_failure: "npm run test -- --reporter=verbose 2>&1 | tail -50"
+
+# Disposition profiles (per issue-type execution recipes)
+dispositions: {}
+  # feature:
+  #   implement_commands:
+  #     - "npm run test"
+  #     - "npm run build"
+  #   validate_commands:
+  #     - "npm run lint"
+  # bug_fix:
+  #   diagnose_commands:
+  #     - "npm run test -- --reporter=verbose"
+  #   implement_commands:
+  #     - "npm run test"
+
+# Build and test instructions (absorbs AGENTS.md)
+# This content is made available to the LLM agent during loop execution.
+build_instructions: |
+  ## Build
+  # Add build commands here
+
+  ## Test
+  # Add test commands here
+
+  ## Lint
+  # Add lint commands here
+
+# Project-specific guardrails for the LLM agent
+guardrails: |
+  # Add project-specific constraints here
